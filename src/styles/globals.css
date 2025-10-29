@@ -1,0 +1,239 @@
+/* Reset & base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+html, body { background: #000; color: #fff; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lock viewport; no scroll */
+html, body { overflow: hidden; }
+
+/* App container */
+.app-root { /* UI layer root */
+  position: relative;
+  z-index: 2; /* above scrim */
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.content-wrap {
+  position: relative;
+  z-index: 2; /* ensure above scrim */
+  pointer-events: auto;
+  width: min(1100px, 90vw);
+  padding: clamp(16px, 3vw, 28px);
+  min-height: 100svh;
+}
+
+/* Video background & scrim */
+.video-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+.video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-scrim {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+  pointer-events: none; /* never block clicks */
+}
+
+/* Persistent header logo */
+.logo-header {
+  position: fixed;
+  top: clamp(10px, 2vh, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3; /* above UI content if overlapping */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* avoid intercepting taps */
+}
+.logo-header img {
+  width: clamp(140px, 16vw, 200px);
+  height: auto;
+  display: block;
+}
+
+/* Typography */
+.title {
+  font-size: clamp(36px, 5.6vw, 68px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-align: center;
+}
+.title--start { /* ~1.5x start screen headline */
+  font-size: clamp(54px, 8.4vw, 102px);
+}
+.subtitle {
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: #d8d8d8;
+  text-align: center;
+}
+.subtitle--start { /* ~1.5x start screen subhead */
+  font-size: clamp(27px, 3.6vw, 36px);
+}
+
+/* Buttons */
+.btn-base {
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: pointer;
+  min-height: 64px;
+  padding: 18px 28px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+  transition: transform 140ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+  will-change: transform;
+  font-size: clamp(18px, 2.2vw, 22px);
+}
+.btn-base:hover { transform: translateY(-1px) scale(1.01); }
+.btn-base:active { transform: translateY(0) scale(0.99); }
+.btn-base:focus-visible {
+  border-color: rgb(0, 255, 220);
+  box-shadow: 0 0 0 2px rgba(0, 255, 220, 0.2), 0 0 24px rgba(0, 255, 220, 0.35);
+}
+.btn-disabled, .btn-base[disabled] {
+  opacity: 0.7;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Answer button states */
+.answer {
+  width: 100%;
+  text-align: left;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.25;
+}
+.answer + .answer { margin-top: 14px; }
+.answer--correct {
+  border-color: rgb(0, 255, 220);
+  box-shadow: 0 0 0 1px rgba(0, 255, 220, 0.45), 0 0 24px rgba(0, 255, 220, 0.4);
+}
+.answer--reveal {
+  border-color: rgb(0, 255, 220);
+  box-shadow: 0 0 0 1px rgba(0, 255, 220, 0.35), 0 0 18px rgba(0, 255, 220, 0.3);
+}
+.answer--wrong {
+  border-color: rgb(255, 60, 60);
+  box-shadow: 0 0 0 1px rgba(255, 60, 60, 0.4), 0 0 20px rgba(255, 60, 60, 0.25);
+}
+.answer-label {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12px;
+  color: #d8d8d8;
+  opacity: 0.9;
+}
+
+/* Layout helpers */
+.vstack { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.hstack { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+
+/* Quiz layout */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #d8d8d8;
+  margin-bottom: clamp(10px, 2.5vh, 18px);
+}
+.quiz-prompt {
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.25;
+  margin-bottom: clamp(14px, 3vh, 24px);
+  text-align: left;
+}
+.answers {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Timer bar */
+.timer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 8px;
+  z-index: 2;
+}
+.timer-track {
+  position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+.timer-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: rgb(0, 255, 220);
+  box-shadow: 0 0 18px rgba(0, 255, 220, 0.4);
+  width: 100%;
+  transform-origin: left center;
+  transition: width 100ms linear;
+}
+
+/* End screen */
+.restart-button {
+  position: fixed;
+  right: clamp(12px, 3vw, 24px);
+  bottom: clamp(12px, 3vw, 24px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 2;
+}
+
+/* Animations */
+.fade-in { animation: fadeIn 380ms ease forwards; }
+.fade-up { animation: fadeUp 420ms ease forwards; }
+.scale-in { animation: scaleIn 360ms ease forwards; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+/* Aspect guidance for 16:10-like */
+@media (min-aspect-ratio: 16/10) {
+  .content-wrap { width: min(1100px, 78vw); }
+}
+
+/* Disable text select globally for interactive elements */
+.no-select, button, .btn-base { user-select: none; -webkit-touch-callout: none; }
+
+/* Content spacing under the logo */
+.content-under-logo { padding-top: 0; }
+
+.header-spacer { height: clamp(90px, 14vh, 150px); }
+
+/* End screen pitch text */
+.pitch {
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 1.5;
+  color: #d8d8d8;
+}
+
+/* Centering stage under fixed logo */
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; flex: 1; }
+.stage--center-view { min-height: 100svh; }
+
+
+
