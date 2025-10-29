@@ -1,0 +1,10 @@
+node_modules/
+# Keep dist for gh-pages publish (not required to commit, but not ignored)
+# dist/
+.DS_Store
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
